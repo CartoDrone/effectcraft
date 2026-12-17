@@ -77,6 +77,8 @@ jobs:
         # The signer job runs a copy of this script: change both together.
         run: |
           set -euo pipefail
+          # This workflow reports through issues; with issues switched off on the repo there is nothing to file.
+          if [ "$(gh api "repos/$GH_REPO" --jq .has_issues)" != "true" ]; then echo "::notice::Issues are disabled on $GH_REPO; skipping."; exit 0; fi
           # Scheduled runs get their own issue: the nightly cold CI run restores no cache, so its failures
           # differ from a warm push run on main.
           suffix=""
@@ -200,6 +202,8 @@ jobs:
         # A copy of the track job's script: change both together.
         run: |
           set -euo pipefail
+          # This workflow reports through issues; with issues switched off on the repo there is nothing to file.
+          if [ "$(gh api "repos/$GH_REPO" --jq .has_issues)" != "true" ]; then echo "::notice::Issues are disabled on $GH_REPO; skipping."; exit 0; fi
           # Scheduled runs get their own issue: the nightly cold CI run restores no cache, so its failures
           # differ from a warm push run on main.
           suffix=""
